@@ -25,4 +25,8 @@ jobs:
       - name: Formatting and lint (advisory)
         run: npm run check-all
         continue-on-error: true
-      - run: npm run build
+      # CRA treats the existing non-blocking lint backlog as fatal when CI=true.
+      - name: Build production assets (lint warnings remain advisory)
+        run: npm run build
+        env:
+          CI: false
