@@ -17,7 +17,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # Legacy react-image-lightbox peer range excludes React 18; install the committed tree in compatibility mode.
+      - run: npm ci --legacy-peer-deps
       - run: npm test -- --watchAll=false --passWithNoTests
         env:
           CI: true
